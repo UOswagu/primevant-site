@@ -1,41 +1,592 @@
 <!doctype html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="utf-8"/>
+
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
+
   <title>About – Primevant Advisory</title>
+
   <!-- Favicon -->
+
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
   <link rel="icon" href="assets/favicon.ico">
+
   <link rel="stylesheet" href="styles.css"/>
+
+  <!--
+    ABOUT PAGE ONLY
+    These styles are intentionally contained here so you do not need
+    to change styles.css immediately.
+  -->
+
+  <style>
+
+    /* =========================================================
+       ABOUT PAGE — INTRO
+       ========================================================= */
+
+    .about-intro {
+      padding: 88px 0;
+    }
+
+    .about-intro-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .about-eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--blue2);
+      margin-bottom: 14px;
+    }
+
+    .about-intro h2 {
+      margin-top: 0;
+      max-width: 760px;
+    }
+
+    .about-intro-copy {
+      max-width: 720px;
+    }
+
+    .about-intro-copy .lead {
+      margin-top: 20px;
+    }
+
+    .about-intro-copy p:not(.lead) {
+      margin-top: 18px;
+      line-height: 1.75;
+    }
+
+
+    /* =========================================================
+       ABOUT PAGE — PRINCIPLES
+       ========================================================= */
+
+    .about-principles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(20, 44, 72, .12);
+      border: 1px solid rgba(20, 44, 72, .12);
+    }
+
+    .about-principle {
+      background: #fff;
+      padding: 28px;
+      min-height: 180px;
+    }
+
+    .about-principle-number {
+      color: var(--blue2);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .08em;
+      margin-bottom: 28px;
+    }
+
+    .about-principle h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .about-principle p {
+      margin: 0;
+      line-height: 1.65;
+    }
+
+
+    /* =========================================================
+       DIFFERENCE SECTION
+       ========================================================= */
+
+    .about-difference {
+      padding: 92px 0;
+      background: #f7f9fb;
+    }
+
+    .about-section-heading {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .about-section-heading h2 {
+      margin-bottom: 14px;
+    }
+
+    .difference-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(20, 44, 72, .15);
+      border-bottom: 1px solid rgba(20, 44, 72, .15);
+    }
+
+    .difference-item {
+      padding: 34px 28px 38px 0;
+      margin-right: 28px;
+      border-right: 1px solid rgba(20, 44, 72, .15);
+    }
+
+    .difference-item:last-child {
+      border-right: none;
+      margin-right: 0;
+    }
+
+    .difference-number {
+      color: var(--blue2);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 38px;
+    }
+
+    .difference-item h3 {
+      font-size: 19px;
+      margin: 0 0 12px;
+    }
+
+    .difference-item p {
+      line-height: 1.65;
+      margin: 0;
+    }
+
+
+    /* =========================================================
+       PEOPLE / NETWORK SECTION
+       ========================================================= */
+
+    .about-people {
+      padding: 96px 0;
+    }
+
+    .about-people-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-people-content h2 {
+      margin-bottom: 18px;
+    }
+
+    .about-people-content p {
+      line-height: 1.75;
+      margin-top: 16px;
+    }
+
+    .about-people-content .lead {
+      margin-top: 18px;
+    }
+
+
+    /* =========================================================
+       CAPABILITY GRID
+       ========================================================= */
+
+    .about-capabilities {
+      padding: 96px 0;
+      background: #071b2e;
+      color: #fff;
+    }
+
+    .about-capabilities .about-eyebrow {
+      color: #79b8ff;
+    }
+
+    .about-capabilities h2 {
+      color: #fff;
+      max-width: 720px;
+    }
+
+    .about-capabilities .capability-lead {
+      color: rgba(255,255,255,.76);
+      max-width: 780px;
+      line-height: 1.75;
+      margin-top: 16px;
+    }
+
+    .capability-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 48px;
+      border-top: 1px solid rgba(255,255,255,.17);
+      border-left: 1px solid rgba(255,255,255,.17);
+    }
+
+    .capability-item {
+      padding: 34px;
+      min-height: 220px;
+      border-right: 1px solid rgba(255,255,255,.17);
+      border-bottom: 1px solid rgba(255,255,255,.17);
+    }
+
+    .capability-icon {
+      width: 38px;
+      height: 38px;
+      margin-bottom: 34px;
+      color: #79b8ff;
+    }
+
+    .capability-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .capability-item h3 {
+      color: #fff;
+      font-size: 19px;
+      margin: 0 0 11px;
+    }
+
+    .capability-item p {
+      color: rgba(255,255,255,.72);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+
+    /* =========================================================
+       DELIVERY MODEL
+       ========================================================= */
+
+    .delivery-model {
+      padding: 100px 0;
+    }
+
+    .delivery-intro {
+      max-width: 790px;
+      margin-bottom: 58px;
+    }
+
+    .delivery-intro p {
+      line-height: 1.75;
+    }
+
+    .delivery-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      position: relative;
+    }
+
+    .delivery-step {
+      position: relative;
+      padding-right: 50px;
+    }
+
+    .delivery-step:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 26px;
+      right: 24px;
+      width: calc(100% - 82px);
+      height: 1px;
+      background: rgba(20, 44, 72, .22);
+      transform: translateX(100%);
+    }
+
+    .delivery-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue2);
+      color: #fff;
+      font-weight: 700;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 26px;
+    }
+
+    .delivery-step h3 {
+      margin-bottom: 10px;
+    }
+
+    .delivery-step p {
+      line-height: 1.7;
+      max-width: 330px;
+    }
+
+
+    /* =========================================================
+       EXPERIENCE BAND
+       ========================================================= */
+
+    .experience-band {
+      background: #f5f7fa;
+      padding: 76px 0;
+      border-top: 1px solid rgba(20, 44, 72, .09);
+      border-bottom: 1px solid rgba(20, 44, 72, .09);
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .experience-item {
+      padding: 8px 34px;
+      border-right: 1px solid rgba(20, 44, 72, .14);
+    }
+
+    .experience-item:first-child {
+      padding-left: 0;
+    }
+
+    .experience-item:last-child {
+      border-right: none;
+    }
+
+    .experience-value {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--blue2);
+      margin-bottom: 10px;
+    }
+
+    .experience-label {
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: .76;
+    }
+
+
+    /* =========================================================
+       LEADERSHIP
+       ========================================================= */
+
+    .leadership-section {
+      padding: 100px 0;
+    }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: .72fr 1.28fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .leadership-label {
+      border-top: 3px solid var(--blue2);
+      padding-top: 18px;
+    }
+
+    .leadership-label h3 {
+      margin-top: 0;
+    }
+
+    .leadership-copy p {
+      line-height: 1.78;
+      margin-top: 0;
+      margin-bottom: 18px;
+    }
+
+
+    /* =========================================================
+       CTA
+       ========================================================= */
+
+    .about-cta {
+      background: linear-gradient(120deg, #09233b, #0d3659);
+      color: #fff;
+      padding: 86px 0;
+    }
+
+    .about-cta-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .about-cta h2 {
+      color: #fff;
+      margin: 0 0 16px;
+      max-width: 760px;
+    }
+
+    .about-cta p {
+      color: rgba(255,255,255,.76);
+      max-width: 720px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .about-cta-action {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .about-cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 26px;
+      background: #fff;
+      color: #09233b;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 4px;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .about-cta-button:hover {
+      transform: translateY(-2px);
+      opacity: .94;
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 1000px) {
+
+      .about-intro-grid,
+      .about-people-grid,
+      .leadership-grid,
+      .about-cta-grid {
+        grid-template-columns: 1fr;
+        gap: 42px;
+      }
+
+      .difference-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .capability-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 38px;
+      }
+
+      .about-cta-action {
+        justify-content: flex-start;
+      }
+    }
+
+
+    @media (max-width: 700px) {
+
+      .about-intro,
+      .about-difference,
+      .about-people,
+      .about-capabilities,
+      .delivery-model,
+      .leadership-section {
+        padding: 68px 0;
+      }
+
+      .about-principles,
+      .difference-grid,
+      .capability-grid,
+      .delivery-steps,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .difference-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(20,44,72,.15);
+        margin-right: 0;
+        padding-right: 0;
+      }
+
+      .delivery-step {
+        padding-right: 0;
+        padding-bottom: 36px;
+      }
+
+      .delivery-step::after {
+        display: none;
+      }
+
+      .experience-item,
+      .experience-item:first-child {
+        padding: 22px 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(20,44,72,.12);
+      }
+
+      .experience-item:last-child {
+        border-bottom: none;
+      }
+    }
+
+  </style>
+
 </head>
+
 <body>
 
+
+<!-- =========================================================
+     MOBILE DRAWER
+     ========================================================= -->
+
 <div class="drawer" id="drawer" aria-hidden="true">
+
   <div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
+
     <button class="close" id="drawerClose" aria-label="Close menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6l12 12M18 6L6 18"/>
+      </svg>
     </button>
+
     <a href="services.html" data-i18n="nav.services">Services</a>
     <a href="approach.html" data-i18n="nav.approach">Approach</a>
     <a href="insights.html" data-i18n="nav.insights">Insights</a>
     <a href="about.html" data-i18n="nav.about">About</a>
     <a href="contact.html" data-i18n="nav.contact">Contact</a>
-    <a href="contact.html#contact-form" data-i18n="nav.cta" style="background:linear-gradient(90deg,var(--blue2),var(--blue)); color:#fff; border-color:transparent;">
-  Schedule a Consultation →
-</a>
+
+    <a
+      href="contact.html#contact-form"
+      data-i18n="nav.cta"
+      style="background:linear-gradient(90deg,var(--blue2),var(--blue));color:#fff;border-color:transparent;"
+    >
+      Schedule a Consultation →
+    </a>
+
   </div>
+
 </div>
 
+
+<!-- =========================================================
+     NAVIGATION
+     ========================================================= -->
+
 <div class="topbar">
+
   <div class="container nav">
-    
+
     <a class="brand" href="index.html">
-      <img src="assets/primevant-logo.png" 
-           alt="Primevant Advisory Logo" 
-           class="logo-img">
+      <img
+        src="assets/primevant-logo.png"
+        alt="Primevant Advisory Logo"
+        class="logo-img"
+      >
     </a>
 
     <nav class="navlinks">
@@ -47,328 +598,1175 @@
     </nav>
 
     <div class="nav-cta">
+
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
       </button>
-      
 
-  <!-- NEW: Search + Contact + Language icons -->
-<div class="nav-tools">
+      <div class="nav-tools">
 
-  <!-- Magnifying icon (search) -->
-  <button class="iconbtn" id="openSearch" type="button" aria-label="Search the site">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="11" cy="11" r="7"></circle>
-      <path d="M20 20l-3.5-3.5"></path>
-    </svg>
-  </button>
+        <!-- Search -->
+        <button
+          class="iconbtn"
+          id="openSearch"
+          type="button"
+          aria-label="Search the site"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+        </button>
 
-  <!-- Mail icon (links to contact page) -->
-  <a class="iconlink" href="contact.html#contact-form" aria-label="Email / contact">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M4 6h16v12H4z"></path>
-      <path d="M4 7l8 6 8-6"></path>
-    </svg>
-  </a>
+        <!-- Email -->
+        <a
+          class="iconlink"
+          href="contact.html#contact-form"
+          aria-label="Email / contact"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16v12H4z"></path>
+            <path d="M4 7l8 6 8-6"></path>
+          </svg>
+        </a>
 
-  <!-- Phone icon (links to contact page) -->
-  <a class="iconlink" href="contact.html#contact-form" aria-label="Phone / contact">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M22 16.9v3a2 2 0 0 1-2.2 2c-9.6-.9-17-8.3-17.9-17.9A2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.2 1.3.6 2.6 1.2 3.8a2 2 0 0 1-.5 2.2L8.5 11a16 16 0 0 0 4.5 4.5l1.3-1.2a2 2 0 0 1 2.2-.5c1.2.6 2.5 1 3.8 1.2A2 2 0 0 1 22 16.9z"></path>
-    </svg>
-  </a>
+        <!-- Phone -->
+        <a
+          class="iconlink"
+          href="contact.html#contact-form"
+          aria-label="Phone / contact"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.9v3a2 2 0 0 1-2.2 2c-9.6-.9-17-8.3-17.9-17.9A2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.2 1.3.6 2.6 1.2 3.8a2 2 0 0 1-.5 2.2L8.5 11a16 16 0 0 0 4.5 4.5l1.3-1.2a2 2 0 0 1 2.2-.5c1.2.6 2.5 1 3.8 1.2A2 2 0 0 1 22 16.9z"></path>
+          </svg>
+        </a>
 
-  <!-- Language translation icon (globe dropdown) -->
-  <div class="lang-switcher">
-    <button
-      class="iconbtn lang-toggle"
-      id="langToggle"
-      type="button"
-      aria-label="Change language"
-    >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M3 12h18"></path>
-        <path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"></path>
-      </svg>
-    </button>
+        <!-- Language -->
+        <div class="lang-switcher">
 
-    <!-- Language dropdown menu -->
-    <div class="lang-menu" id="langMenu">
-      <button class="lang-option active" data-lang="en">
-        <span class="lang-check">✓</span>
-        <span class="lang-label">Global (English)</span>
-      </button>
+          <button
+            class="iconbtn lang-toggle"
+            id="langToggle"
+            type="button"
+            aria-label="Change language"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M3 12h18"></path>
+              <path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"></path>
+            </svg>
+          </button>
 
-      <button class="lang-option" data-lang="es">
-        <span class="lang-check">✓</span>
-        <span class="lang-label">Español</span>
-      </button>
+          <div class="lang-menu" id="langMenu">
 
-      <button class="lang-option" data-lang="zh-cn">
-        <span class="lang-check">✓</span>
-        <span class="lang-label">简体中文</span>
-      </button>
+            <button class="lang-option active" data-lang="en">
+              <span class="lang-check">✓</span>
+              <span class="lang-label">Global (English)</span>
+            </button>
 
-      <button class="lang-option" data-lang="ko">
-        <span class="lang-check">✓</span>
-        <span class="lang-label">한국어</span>
-      </button>
+            <button class="lang-option" data-lang="es">
+              <span class="lang-check">✓</span>
+              <span class="lang-label">Español</span>
+            </button>
 
-      <button class="lang-option" data-lang="ja">
-      <span class="lang-check">✓</span>
-      <span class="lang-label">日本語</span>
-      </button>
-    </div>
-  </div>
+            <button class="lang-option" data-lang="zh-cn">
+              <span class="lang-check">✓</span>
+              <span class="lang-label">简体中文</span>
+            </button>
 
-</div>
-</div>
-    </div>
+            <button class="lang-option" data-lang="ko">
+              <span class="lang-check">✓</span>
+              <span class="lang-label">한국어</span>
+            </button>
 
-  </div>
-</div>
+            <button class="lang-option" data-lang="ja">
+              <span class="lang-check">✓</span>
+              <span class="lang-label">日本語</span>
+            </button>
 
-</div>
-</div>
+          </div>
 
-<!-- ABOUT TOP HERO (80% height) -->
-<section class="about-tophero" aria-label="About Primevant">
-<picture>
-  <source srcset="assets/optimized/about-hero.webp" type="image/webp">
-  <img class="about-tophero__img" src="assets/about-hero.jpg" alt="Primevant advisory background">
-</picture>  <div class="about-tophero__overlay"></div>
-
-  <div class="container about-tophero__content">
-    <div class="about-tophero__title" data-i18n="about.tophero.title">
-  Our people. Your confidence. Exceptional precision.
-</div>
-    </div>
-  </div>
-</section>
-
-<header class="page-hero">
-
-<header class="page-hero">
-  <div class="container">
-    <div class="breadcrumb"></div>
-
-    <div class="page-hero grid" style="padding-top:18px;">
-      <div>
-        <h1 class="h1" data-i18n-html="about.hero.title">Board level risk advisory<br><span style="color:var(--blue2)">with Big 4 discipline</span>.</h1>
-        <p class="lead" data-i18n="about.hero.lead">Primevant Advisory helps leadership teams strengthen governance, manage risk effectively, and sustain resilient internal control environments.</p>
-        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap;">
-          
         </div>
+
       </div>
 
-      <div class="panel-visual hasimg">
-  <img class="panel-img" src="assets/about-page-hero.jpg" alt="Primevant advisory leadership">
-  <div class="panel-overlay" aria-hidden="true"></div>
-</div>
-</header>
-
-<section class="section">
-  <div class="container">
-    <h2 data-i18n="about.section.title">About Primevant Advisory</h2>
-    <div class="underline" style="margin-left:0;"></div>
-    <p data-i18n="about.section.lead">Primevant Advisory is a boutique advisory focused on IT Risk, SOX, and Controls. We deliver clear scope, executive level communication, and audit ready outcomes without unnecessary overhead.</p>
-
-    <div class="cards">
-      <div class="card"><h3 data-i18n="about.mission.title">Our mission</h3><p data-i18n="about.mission.text">Help organizations strengthen their control environments in a way that is practical, defensible, and aligned to business operations so SOX and IT risk programs reduce surprises and increase confidence.</p></div>
-      <div class="card"><h3 data-i18n="about.values.title">Our values</h3><p data-i18n="about.values.text">Clarity (clear scope & deliverables), Discipline (audit grade evidence), Judgment (right sized controls), and Trust (secure handling of client information).</p></div>
     </div>
+
   </div>
-</section>
+
+</div>
 
 
+<!-- =========================================================
+     TOP IMAGE HERO
+     ========================================================= -->
 
-
-
-
-
-
-<section class="section">
-  <div class="container grid" style="align-items:center; gap:40px;">
-
-    <!-- LEFT: Image -->
-    <div class="panel-visual hasimg">
+<section class="about-tophero" aria-label="About Primevant">
 
   <picture>
-    <source srcset="assets/optimized/about-team.webp" type="image/webp">
-    <img 
-      class="panel-img" 
-      src="assets/about-team.jpg" 
-      alt="Advisory team working session"
-      loading="lazy"
-      decoding="async"
+    <source
+      srcset="assets/optimized/about-hero.webp"
+      type="image/webp"
+    >
+
+    <img
+      class="about-tophero__img"
+      src="assets/about-hero.jpg"
+      alt="Primevant Advisory"
     >
   </picture>
 
-  <div class="panel-overlay" aria-hidden="true"></div>
+  <div class="about-tophero__overlay"></div>
 
-</div>
+  <div class="container about-tophero__content">
 
-    <!-- RIGHT: Content -->
-    <div>
-      <h2 style="margin-bottom:12px;" data-i18n-html="about.narrative.title">
-  Strengthening governance.<br>
-  <span style="color:var(--blue2)">Enabling confident decisions.</span>
-</h2>
-
-<p class="lead" style="margin-top:16px; max-width:600px;" data-i18n="about.narrative.p1">
-  Primevant Advisory partners with leadership teams to establish strong governance frameworks and translate risk into clear, actionable outcomes.
-</p>
-
-<p style="margin-top:14px; max-width:600px;" data-i18n="about.narrative.p2">
-  We operate at the intersection of business, risk, and control helping organizations navigate regulatory expectations, strengthen oversight, and build resilient operating environments that support growth.
-</p>
+    <div
+      class="about-tophero__title"
+      data-i18n="about.tophero.title"
+    >
+      Senior expertise. Specialized capability. One standard of excellence.
     </div>
 
   </div>
+
 </section>
 
 
+<!-- =========================================================
+     MAIN HERO
+     ========================================================= -->
 
+<header class="page-hero">
 
-
-
-
-
-
-
-<section class="section">
   <div class="container">
-    <h2 data-i18n="about.team.title">Capabilities &amp; team</h2>
-    <div class="underline" style="margin-left:0;"></div>
 
-    <p class="lead" style="max-width:760px;" data-i18n="about.team.lead">
-      Primevant Advisory delivers through a focused, high-caliber network of professionals across governance, risk, cybersecurity and regulatory disciplines—structured to support complex, enterprise environments.
+    <div class="breadcrumb"></div>
+
+    <div
+      class="page-hero grid"
+      style="padding-top:18px;"
+    >
+
+      <div>
+
+        <div
+          class="about-eyebrow"
+          data-i18n="about.hero.eyebrow"
+        >
+          ABOUT PRIMEVANT
+        </div>
+
+        <h1 class="h1">
+          <span data-i18n="about.hero.title1">
+            Built for complex challenges.
+          </span><br>
+          <span
+            style="color:var(--blue2)"
+            data-i18n="about.hero.title2"
+          >
+            Structured for confident decisions.
+          </span>
+        </h1>
+
+        <p
+          class="lead"
+          data-i18n="about.hero.lead"
+        >
+          Primevant Advisory brings senior-level judgment,
+          specialized expertise, and disciplined execution to
+          organizations navigating complex governance, risk,
+          cybersecurity, regulatory, and transformation priorities.
+        </p>
+
+      </div>
+
+      <div class="panel-visual hasimg">
+
+        <img
+          class="panel-img"
+          src="assets/about-page-hero.jpg"
+          alt="Primevant Advisory professionals"
+        >
+
+        <div
+          class="panel-overlay"
+          aria-hidden="true"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- =========================================================
+     WHO WE ARE
+     ========================================================= -->
+
+<section class="about-intro">
+
+  <div class="container about-intro-grid">
+
+    <div class="about-intro-copy">
+
+      <div
+        class="about-eyebrow"
+        data-i18n="about.who.eyebrow"
+      >
+        WHO WE ARE
+      </div>
+
+      <h2 data-i18n="about.who.title">
+        Advisory expertise built around the challenge.
+      </h2>
+
+      <div
+        class="underline"
+        style="margin-left:0;"
+      ></div>
+
+      <p
+        class="lead"
+        data-i18n="about.who.p1"
+      >
+        Primevant Advisory is a specialized advisory firm helping
+        organizations address complex business, technology, risk,
+        regulatory, and transformation priorities.
+      </p>
+
+      <p data-i18n="about.who.p2">
+        We combine senior advisory leadership with a focused,
+        high-caliber network of experienced professionals across
+        governance, risk, cybersecurity, internal audit, regulatory
+        compliance, financial reporting, and program transformation.
+      </p>
+
+      <p data-i18n="about.who.p3">
+        Our model is deliberately agile. Engagement teams are
+        structured around the needs of each client—bringing together
+        the right expertise, experience, and level of senior
+        involvement without unnecessary layers.
+      </p>
+
+      <p data-i18n="about.who.p4">
+        The result is practical advice, disciplined execution,
+        and direct access to experienced professionals accountable
+        for delivering the work.
+      </p>
+
+    </div>
+
+
+    <div class="about-principles">
+
+      <div class="about-principle">
+
+        <div class="about-principle-number">
+          01
+        </div>
+
+        <h3 data-i18n="about.principle1.title">
+          Senior-led
+        </h3>
+
+        <p data-i18n="about.principle1.text">
+          Experienced advisory leadership remains close to the work,
+          from initial scoping through critical decisions and delivery.
+        </p>
+
+      </div>
+
+
+      <div class="about-principle">
+
+        <div class="about-principle-number">
+          02
+        </div>
+
+        <h3 data-i18n="about.principle2.title">
+          Specialized
+        </h3>
+
+        <p data-i18n="about.principle2.text">
+          Expertise is aligned to the specific technical, regulatory,
+          industry, and business requirements of each engagement.
+        </p>
+
+      </div>
+
+
+      <div class="about-principle">
+
+        <div class="about-principle-number">
+          03
+        </div>
+
+        <h3 data-i18n="about.principle3.title">
+          Disciplined
+        </h3>
+
+        <p data-i18n="about.principle3.text">
+          Clear methodologies, defensible work products, and
+          enterprise-grade standards underpin how we deliver.
+        </p>
+
+      </div>
+
+
+      <div class="about-principle">
+
+        <div class="about-principle-number">
+          04
+        </div>
+
+        <h3 data-i18n="about.principle4.title">
+          Outcome-focused
+        </h3>
+
+        <p data-i18n="about.principle4.text">
+          Our work is designed to move organizations from complexity
+          to clarity—and from identified issues to sustainable outcomes.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     WHAT SETS US APART
+     ========================================================= -->
+
+<section class="about-difference">
+
+  <div class="container">
+
+    <div class="about-section-heading">
+
+      <div
+        class="about-eyebrow"
+        data-i18n="about.difference.eyebrow"
+      >
+        WHAT SETS US APART
+      </div>
+
+      <h2 data-i18n="about.difference.title">
+        Experienced thinking. Practical execution.
+      </h2>
+
+      <p
+        class="lead"
+        data-i18n="about.difference.lead"
+      >
+        Primevant is designed to provide the rigor expected in
+        complex enterprise environments while remaining agile,
+        responsive, and closely connected to client priorities.
+      </p>
+
+    </div>
+
+
+    <div class="difference-grid">
+
+
+      <div class="difference-item">
+
+        <div class="difference-number">
+          01
+        </div>
+
+        <h3 data-i18n="about.difference1.title">
+          Senior attention where it matters
+        </h3>
+
+        <p data-i18n="about.difference1.text">
+          Engagements receive experienced oversight from scoping
+          through execution, helping ensure critical decisions
+          receive the judgment and attention they require.
+        </p>
+
+      </div>
+
+
+      <div class="difference-item">
+
+        <div class="difference-number">
+          02
+        </div>
+
+        <h3 data-i18n="about.difference2.title">
+          Expertise assembled around the problem
+        </h3>
+
+        <p data-i18n="about.difference2.text">
+          Our network model enables Primevant to align specialized
+          capabilities to each engagement rather than forcing every
+          challenge through a predetermined team structure.
+        </p>
+
+      </div>
+
+
+      <div class="difference-item">
+
+        <div class="difference-number">
+          03
+        </div>
+
+        <h3 data-i18n="about.difference3.title">
+          Enterprise-grade discipline
+        </h3>
+
+        <p data-i18n="about.difference3.text">
+          Experience from leading advisory firms and complex
+          corporate environments informs rigorous methodologies,
+          clear documentation, and defensible approaches.
+        </p>
+
+      </div>
+
+
+      <div class="difference-item">
+
+        <div class="difference-number">
+          04
+        </div>
+
+        <h3 data-i18n="about.difference4.title">
+          Built to work alongside you
+        </h3>
+
+        <p data-i18n="about.difference4.text">
+          We integrate with management, technology, risk,
+          compliance, internal audit, and other stakeholders to
+          move initiatives forward—not simply identify issues.
+        </p>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     OUR PEOPLE / NETWORK
+     ========================================================= -->
+
+<section class="about-people">
+
+  <div class="container about-people-grid">
+
+
+    <div class="panel-visual hasimg">
+
+      <picture>
+
+        <source
+          srcset="assets/optimized/about-team.webp"
+          type="image/webp"
+        >
+
+        <img
+          class="panel-img"
+          src="assets/about-team.jpg"
+          alt="Advisory professionals collaborating"
+          loading="lazy"
+          decoding="async"
+        >
+
+      </picture>
+
+      <div
+        class="panel-overlay"
+        aria-hidden="true"
+      ></div>
+
+    </div>
+
+
+    <div class="about-people-content">
+
+      <div
+        class="about-eyebrow"
+        data-i18n="about.people.eyebrow"
+      >
+        OUR PEOPLE
+      </div>
+
+      <h2>
+        <span data-i18n="about.people.title1">
+          The right expertise.
+        </span><br>
+        <span
+          style="color:var(--blue2)"
+          data-i18n="about.people.title2"
+        >
+          At the right time.
+        </span>
+      </h2>
+
+      <p
+        class="lead"
+        data-i18n="about.people.p1"
+      >
+        Complex challenges rarely fit neatly within a single
+        discipline. Primevant's delivery model is designed accordingly.
+      </p>
+
+      <p data-i18n="about.people.p2">
+        Primevant Advisory delivers through a focused, high-caliber
+        network of professionals with experience across governance,
+        risk, cybersecurity, regulatory compliance, internal audit,
+        technology, financial reporting, and transformation.
+      </p>
+
+      <p data-i18n="about.people.p3">
+        Depending on the engagement, Primevant can align targeted
+        subject-matter expertise, program leadership, technical
+        specialists, or broader multidisciplinary support—all under
+        a consistent delivery and quality framework.
+      </p>
+
+      <p data-i18n="about.people.p4">
+        This structure allows us to remain agile while bringing
+        depth and specialized capability to complex enterprise
+        environments.
+      </p>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     CAPABILITIES
+     ========================================================= -->
+
+<section class="about-capabilities">
+
+  <div class="container">
+
+    <div
+      class="about-eyebrow"
+      data-i18n="about.capabilities.eyebrow"
+    >
+      MULTIDISCIPLINARY CAPABILITY
+    </div>
+
+    <h2 data-i18n="about.capabilities.title">
+      Expertise across the issues that matter to enterprise leaders.
+    </h2>
+
+    <p
+      class="capability-lead"
+      data-i18n="about.capabilities.lead"
+    >
+      Primevant brings together complementary disciplines to help
+      organizations address interconnected business, technology,
+      regulatory, and risk priorities.
     </p>
 
-    <div class="cards">
 
-      <div class="card">
-        <h3 data-i18n="about.team.card1.title">Enterprise governance &amp; risk capability</h3>
-        <p data-i18n="about.team.card1.text">
-          Experience supporting governance, risk, and control programs across financial reporting, operational, cybersecurity and technology domains—aligned to regulatory expectations and business priorities.
+    <div class="capability-grid">
+
+
+      <!-- Governance -->
+      <div class="capability-item">
+
+        <div class="capability-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M4 20h16"/>
+            <path d="M6 17V9"/>
+            <path d="M10 17V9"/>
+            <path d="M14 17V9"/>
+            <path d="M18 17V9"/>
+            <path d="M3 7l9-4 9 4H3z"/>
+          </svg>
+
+        </div>
+
+        <h3 data-i18n="about.cap1.title">
+          Governance &amp; Enterprise Risk
+        </h3>
+
+        <p data-i18n="about.cap1.text">
+          Executive governance, enterprise risk, controls,
+          regulatory risk, and oversight frameworks aligned
+          to business priorities.
         </p>
+
       </div>
 
-      <div class="card">
-        <h3 data-i18n="about.team.card2.title">Big 4 and industry experience</h3>
-        <p data-i18n="about.team.card2.text">
-          Team members bring experience from leading advisory firms and complex enterprise environments, supporting organizations across financial services, healthcare, technology, and consumer industries.
+
+      <!-- Cyber -->
+      <div class="capability-item">
+
+        <div class="capability-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M12 3l8 3v5c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6l8-3z"/>
+            <path d="M9 12l2 2 4-5"/>
+          </svg>
+
+        </div>
+
+        <h3 data-i18n="about.cap2.title">
+          Cybersecurity &amp; Technology Risk
+        </h3>
+
+        <p data-i18n="about.cap2.text">
+          Cyber risk, cloud, identity and access management,
+          third-party risk, technology controls, and resilience.
         </p>
+
       </div>
 
-      <div class="card">
-        <h3 data-i18n="about.team.card3.title">Flexible delivery model</h3>
-        <p data-i18n="about.team.card3.text">
-          Engagements are structured with senior leadership oversight and scaled with specialized expertise to meet scope, timeline, and regulatory requirements with precision.
+
+      <!-- Internal Audit -->
+      <div class="capability-item">
+
+        <div class="capability-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M7 3h10v18H7z"/>
+            <path d="M9 7h6"/>
+            <path d="M9 11h6"/>
+            <path d="M9 15h4"/>
+          </svg>
+
+        </div>
+
+        <h3 data-i18n="about.cap3.title">
+          Internal Audit &amp; Controls
+        </h3>
+
+        <p data-i18n="about.cap3.text">
+          SOX and ICFR, ITGCs, internal audit, control assessment,
+          assurance, and control transformation.
         </p>
+
       </div>
+
+
+      <!-- Regulatory -->
+      <div class="capability-item">
+
+        <div class="capability-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M8 12l3 3 5-6"/>
+          </svg>
+
+        </div>
+
+        <h3 data-i18n="about.cap4.title">
+          Regulatory &amp; Compliance
+        </h3>
+
+        <p data-i18n="about.cap4.text">
+          Regulatory readiness, remediation, evidence assessment,
+          compliance programs, and sustainable governance.
+        </p>
+
+      </div>
+
+
+      <!-- Transformation -->
+      <div class="capability-item">
+
+        <div class="capability-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M4 18h5v-5H4z"/>
+            <path d="M15 11h5V6h-5z"/>
+            <path d="M9 15l6-6"/>
+            <path d="M12 6H6v6"/>
+            <path d="M12 18h6v-6"/>
+          </svg>
+
+        </div>
+
+        <h3 data-i18n="about.cap5.title">
+          Transformation &amp; Program Leadership
+        </h3>
+
+        <p data-i18n="about.cap5.text">
+          EPMO, remediation programs, transformation initiatives,
+          program governance, and complex cross-functional execution.
+        </p>
+
+      </div>
+
+
+      <!-- Financial -->
+      <div class="capability-item">
+
+        <div class="capability-icon">
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M4 19V9"/>
+            <path d="M10 19V5"/>
+            <path d="M16 19v-7"/>
+            <path d="M22 19H2"/>
+          </svg>
+
+        </div>
+
+        <h3 data-i18n="about.cap6.title">
+          Financial &amp; Business Advisory
+        </h3>
+
+        <p data-i18n="about.cap6.text">
+          Financial reporting, process improvement, business controls,
+          operational risk, and management advisory.
+        </p>
+
+      </div>
+
 
     </div>
+
   </div>
+
 </section>
 
-<section class="founder-bio" id="founder">
-  <div class="container">
-    <div class="founder-grid">
+<!-- =========================================================
+     DELIVERY MODEL
+     ========================================================= -->
 
-      <!-- Left: Photo card -->
-      <div class="founder-card">
-        <!-- Replace the src with your actual headshot file -->
-        <img class="founder-photo" src="assets/founder.jpg" alt="Uchechi Osuagwu headshot" />
+<section class="delivery-model">
+
+  <div class="container">
+
+
+    <div class="delivery-intro">
+
+      <div
+        class="about-eyebrow"
+        data-i18n="about.delivery.eyebrow"
+      >
+        OUR DELIVERY MODEL
       </div>
 
-      <!-- Right: Content -->
-      <!-- Right: Content -->
-<div class="founder-content">
-  <div class="founder-name" data-i18n="about.founder.name">Uchechi Osuagwu</div>
-  <div class="founder-role" data-i18n="about.founder.role">Managing Partner</div>
+      <h2 data-i18n="about.delivery.title">
+        A different model for advisory.
+      </h2>
 
-  <h3 class="founder-subtitle" data-i18n="about.founder.background.title">Background Summary</h3>
+      <div
+        class="underline"
+        style="margin-left:0;"
+      ></div>
 
-  <p class="founder-text" data-i18n="about.founder.background.p1">
-    Uchechi Osuagwu is a former EY partner and seasoned technology risk executive with over 15 years of experience
-    leading enterprise audit, cybersecurity, AI strategy, and digital transformation initiatives for Fortune 50
-    organizations. Her career spans complex, highly regulated global environments where technology, risk, and
-    business outcomes intersect.
-  </p>
+      <p
+        class="lead"
+        data-i18n="about.delivery.lead"
+      >
+        Our model combines senior judgment, specialized capability,
+        and disciplined execution—allowing Primevant to scale expertise
+        around the needs of each engagement while maintaining
+        consistent quality and accountability.
+      </p>
 
-  <p class="founder-text" data-i18n="about.founder.background.p2">
-    Uchechi has led large-scale programs focused on strengthening technology controls, operationalizing AI
-    governance, and modernizing enterprise risk and audit frameworks to support growth, regulatory readiness, and
-    resilience. Throughout her career, she has worked closely with Boards, executive leadership teams, and
-    regulators, advising on SOX readiness, cyber resilience, third-party risk, and emerging technology risks.
-  </p>
+    </div>
 
-  <p class="founder-text" data-i18n="about.founder.background.p3">
-    She is recognized for her ability to bridge the gap between technical complexity and executive
-    decision making, translating intricate control, security, and AI challenges into practical, business-aligned
-    strategies.
-  </p>
 
-  <button
-    class="btn btn-ghost btn-small founder-toggle"
-    id="founderToggle"
-    type="button"
-    aria-expanded="false"
-    aria-controls="founderMore"
-    data-i18n="about.founder.more"
-  >
-    More information
-  </button>
+    <div class="delivery-steps">
 
-  <div class="founder-more" id="founderMore" hidden>
-    <h3 class="founder-subtitle" data-i18n="about.founder.credentials.title">Credentials &amp; Expertise</h3>
-    <ul class="founder-list">
-      <li data-i18n="about.founder.credentials.l1">15+ years of leadership in technology risk, enterprise audit, cybersecurity, and AI governance</li>
-      <li data-i18n="about.founder.credentials.l2">Deep expertise in SOX, ITGCs, access controls, change management, and evidence based control frameworks</li>
-      <li data-i18n="about.founder.credentials.l3">Proven experience operationalizing AI governance and risk management across enterprise environments</li>
-      <li data-i18n="about.founder.credentials.l4">Trusted advisor to Boards and Csuite leaders on regulatory readiness, cyber risk, and emerging AI threats</li>
-      <li data-i18n="about.founder.credentials.l5">Extensive background supporting global operations across financial services, healthcare, technology, and consumer industries</li>
-      <li data-i18n="about.founder.credentials.l6">Known for unifying technology, risk, audit, and business stakeholders around a single, execution focused risk strategy</li>
-    </ul>
+
+      <div class="delivery-step">
+
+        <div class="delivery-circle">
+          01
+        </div>
+
+        <h3 data-i18n="about.delivery1.title">
+          Senior Leadership
+        </h3>
+
+        <p data-i18n="about.delivery1.text">
+          Experienced advisory leadership establishes direction,
+          challenges assumptions, manages critical decisions,
+          and maintains accountability for outcomes.
+        </p>
+
+      </div>
+
+
+      <div class="delivery-step">
+
+        <div class="delivery-circle">
+          02
+        </div>
+
+        <h3 data-i18n="about.delivery2.title">
+          Specialized Expertise
+        </h3>
+
+        <p data-i18n="about.delivery2.text">
+          Professionals are aligned to the technical, regulatory,
+          industry, and functional requirements of the engagement.
+        </p>
+
+      </div>
+
+
+      <div class="delivery-step">
+
+        <div class="delivery-circle">
+          03
+        </div>
+
+        <h3 data-i18n="about.delivery3.title">
+          Integrated Delivery
+        </h3>
+
+        <p data-i18n="about.delivery3.text">
+          Primevant provides a consistent engagement structure,
+          quality standard, communication model, and executive
+          view across the work.
+        </p>
+
+      </div>
+
+
+    </div>
+
   </div>
 
-  <h3 class="founder-subtitle" data-i18n="about.teamCredibility.title">Team credibility</h3>
-  <p class="founder-text" data-i18n="about.teamCredibility.p1">
-    Primevant Advisory combines senior leadership oversight with a high-caliber network of professionals across governance, risk, cybersecurity, and regulatory disciplines. This model enables the firm to deliver practical, audit-ready outcomes with the depth and discipline expected in complex enterprise environments.
-  </p>
-
-  <p class="founder-text" data-i18n="about.teamCredibility.p2">
-    Our engagements are structured to bring the right expertise to the right challenge—balancing executive judgment, specialized capability, and consistent delivery standards to support regulatory readiness, resilient operations, and business-aligned risk management.
-  </p>
-</div>
 </section>
 
 
+<!-- =========================================================
+     EXPERIENCE BAND
+     ========================================================= -->
+
+<section class="experience-band">
+
+  <div class="container">
+
+    <div class="experience-grid">
+
+
+      <div class="experience-item">
+
+        <div
+          class="experience-value"
+          data-i18n="about.exp1.value"
+        >
+          15+
+        </div>
+
+        <div
+          class="experience-label"
+          data-i18n="about.exp1"
+        >
+          Years of senior advisory and enterprise risk experience
+        </div>
+
+      </div>
+
+
+      <div class="experience-item">
+
+        <div
+          class="experience-value"
+          data-i18n="about.exp2.value"
+        >
+          Big Four
+        </div>
+
+        <div
+          class="experience-label"
+          data-i18n="about.exp2"
+        >
+          Leadership and professional services experience
+        </div>
+
+      </div>
+
+
+      <div class="experience-item">
+
+        <div
+          class="experience-value"
+          data-i18n="about.exp3.value"
+        >
+          Fortune 500
+        </div>
+
+        <div
+          class="experience-label"
+          data-i18n="about.exp3"
+        >
+          Experience supporting complex enterprise environments
+        </div>
+
+      </div>
+
+
+      <div class="experience-item">
+
+        <div
+          class="experience-value"
+          data-i18n="about.exp4.value"
+        >
+          Senior-led
+        </div>
+
+        <div
+          class="experience-label"
+          data-i18n="about.exp4"
+        >
+          Engagement model with specialized capability aligned to need
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     LEADERSHIP CREDIBILITY
+     ========================================================= -->
+
+<section class="leadership-section">
+
+  <div class="container leadership-grid">
+
+
+    <div class="leadership-label">
+
+      <div
+        class="about-eyebrow"
+        data-i18n="about.foundation.eyebrow"
+      >
+        OUR FOUNDATION
+      </div>
+
+      <h3 data-i18n="about.foundation.title">
+        Leadership grounded in enterprise experience.
+      </h3>
+
+    </div>
+
+
+    <div class="leadership-copy">
+
+      <p
+        class="lead"
+        data-i18n="about.foundation.p1"
+      >
+        Primevant was established by senior advisory leadership
+        with more than 15 years of experience advising complex
+        organizations on technology risk, internal audit,
+        cybersecurity, controls, regulatory readiness, and
+        transformation.
+      </p>
+
+      <p data-i18n="about.foundation.p2">
+        The firm's leadership experience includes Big Four
+        partnership and work with Fortune 500 organizations across
+        highly regulated industries, bringing an understanding of
+        both executive expectations and the realities of implementation.
+      </p>
+
+      <p data-i18n="about.foundation.p3">
+        That experience shapes how Primevant operates today:
+        senior involvement, clear accountability, rigorous delivery
+        standards, and advice grounded in the realities of complex
+        enterprise environments.
+      </p>
+
+    </div>
+
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     CTA
+     ========================================================= -->
+
+<section class="about-cta">
+
+  <div class="container about-cta-grid">
+
+    <div>
+
+      <div
+        class="about-eyebrow"
+        style="color:#79b8ff;"
+        data-i18n="about.cta.eyebrow"
+      >
+        WORK WITH PRIMEVANT
+      </div>
+
+      <h2 data-i18n="about.cta.title">
+        Complex challenge. Focused expertise.
+      </h2>
+
+      <p data-i18n="about.cta.text">
+        Whether strengthening governance, addressing regulatory
+        requirements, transforming a risk program, or leading a
+        complex enterprise initiative, Primevant brings together
+        the experience and specialized capabilities needed to move
+        from issue to outcome.
+      </p>
+
+    </div>
+
+
+    <div class="about-cta-action">
+
+      <a
+        class="about-cta-button"
+        href="contact.html#contact-form"
+        data-i18n="about.cta.button"
+      >
+        Start a conversation →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================================================
+     FOOTER
+     ========================================================= -->
+
 <footer>
-  <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-    <div>© <span id="year"></span> Primevant Advisory</div>
+
+  <div
+    class="container"
+    style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;"
+  >
+
+    <div>
+      © <span id="year"></span> Primevant Advisory
+    </div>
+
     <div style="opacity:.85;">
-  <a href="privacy.html" style="color:inherit; text-decoration:underline;" data-i18n="footer.privacy">Privacy</a> • primevantadvisory.com
-</div>
+
+      <a
+        href="privacy.html"
+        style="color:inherit;text-decoration:underline;"
+        data-i18n="footer.privacy"
+      >
+        Privacy
+      </a>
+
+      • primevantadvisory.com
+
+    </div>
+
+  </div>
+
 </footer>
 
-<!-- Search Modal -->
-<div class="searchmodal" id="searchModal" aria-hidden="true">
-  <div class="searchbackdrop" id="searchClose"></div>
 
-  <div class="searchpanel" role="dialog" aria-modal="true" aria-label="Site search">
+<!-- =========================================================
+     SEARCH MODAL
+     ========================================================= -->
+
+<div
+  class="searchmodal"
+  id="searchModal"
+  aria-hidden="true"
+>
+
+  <div
+    class="searchbackdrop"
+    id="searchClose"
+  ></div>
+
+  <div
+    class="searchpanel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site search"
+  >
+
     <div class="searchtop">
-      <div class="searchtitle">Search</div>
 
-      <button class="iconbtn" id="closeSearch" type="button" aria-label="Close search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="searchtitle">
+        Search
+      </div>
+
+      <button
+        class="iconbtn"
+        id="closeSearch"
+        type="button"
+        aria-label="Close search"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
           <path d="M6 6l12 12M18 6L6 18"></path>
         </svg>
+
       </button>
+
     </div>
 
     <input
@@ -379,12 +1777,28 @@
       autocomplete="off"
     />
 
-    <div class="searchhint">Tip: press <b>Esc</b> to close • <b>Enter</b> to open first result</div>
+    <div class="searchhint">
+      Tip: press <b>Esc</b> to close • <b>Enter</b> to open first result
+    </div>
 
-    <div class="searchresults" id="searchResults" aria-live="polite"></div>
+    <div
+      class="searchresults"
+      id="searchResults"
+      aria-live="polite"
+    ></div>
+
   </div>
+
 </div>
 
+
+<!-- =========================================================
+     JAVASCRIPT
+     ========================================================= -->
+
 <script src="assets/app.js"></script>
+
 </body>
+
 </html>
+
