@@ -2311,7 +2311,7 @@ html {
   gap: 6px;
   margin-top: 14px;
   transition: opacity .2s ease;
-  cursor: pointer;
+  cursor: pointer; 
 }
 
 .card .learn svg {
