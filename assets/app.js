@@ -494,7 +494,7 @@ const translations = {
 
     "services.models.title": "Engagement Models",
     "services.models.m1": "Fixed fee sprint - best for defined outcomes and rapid execution. Includes milestones and a clear deliverable list.",
-    "services.models.m2": "Capped T&M  - est for remediation where complexity varies. Includes an agreed cap and weekly burn visibility.",
+    "services.models.m2": "Capped T&M  - best for remediation where complexity varies. Includes an agreed cap and weekly burn visibility.",
     "services.models.m3": "Retainer  - ongoing advisory with bounded hours, response expectations, and quarterly planning.",
 
     "services.addons.title": "Optional add ons (post-stabilization)",
